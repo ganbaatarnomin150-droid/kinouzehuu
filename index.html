@@ -33,20 +33,30 @@ button{background:#e50914;color:white;border:0;padding:11px;width:100%;border-ra
 <div class="movies" id="movies"></div>
 </main>
 <script>
-const films=Array.from({length:50},(_,i)=>({
-name:"Кино "+(i+1),poster:"🎬"
-}));
-const area=document.getElementById("movies");
-function show(list){
-area.innerHTML=list.map(f=>`
+const films = [
+{
+name: "👑 Чонон сүргийн хааныг таньсангүй...",
+poster: "07e204a0bbf705b488d598b76e69fc72.jpeg",
+link: "https://u.pcloud.link/publink/show?code=XZNLpsJZlMpXgE2FsdHWsGC7ytz96LPKILby"
+}
+];
+
+const area = document.getElementById("movies");
+
+function show(list) {
+area.innerHTML = list.map(f => `
 <div class="movie">
-<div class="poster">${f.poster}</div>
+<div class="poster">
+<img src="${f.poster}" style="width:100%;height:100%;object-fit:cover;">
+</div>
 <div class="info">
 <strong>${f.name}</strong>
 <p class="price">4,000₮</p>
-<button onclick="alert('Төлбөрийн систем хараахан холбогдоогүй байна')">ҮЗЭХ</button>
-</div></div>`).join("");
+<button onclick="window.open('${f.link}','_blank')">ҮЗЭХ</button>
+</div>
+</div>`).join("");
 }
+
 show(films);
 document.getElementById("search").addEventListener("input",e=>{
 show(films.filter(f=>f.name.toLowerCase().includes(e.target.value.toLowerCase())));
