@@ -2,51 +2,56 @@
 <html lang="mn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Кино үзэх үү</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
-header{background:#1b1b1b;padding:22px 6%;border-bottom:2px solid #e50914}
-.logo{font-size:27px;font-weight:bold;color:#ff202a}
-.hero{text-align:center;padding:65px 15px;background:linear-gradient(135deg,#300000,#111)}
-.hero h1{font-size:36px;margin:0 0 15px}
-.hero p{color:#ddd}
-.search{width:90%;max-width:500px;padding:15px;border-radius:8px;border:0;margin-top:20px;font-size:16px}
-main{padding:30px 6%}
-h2{border-left:4px solid #e50914;padding-left:12px}
-.movies{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
-.movie{background:#202020;border-radius:10px;overflow:hidden}
-.poster{height:210px;background:linear-gradient(145deg,#500000,#171717);display:flex;align-items:center;justify-content:center;font-size:45px}
-.info{padding:13px}
-.info h3{font-size:16px;margin:0 0 10px}
-.price{color:#ff343b;font-weight:bold}
-button{background:#e50914;color:white;border:0;border-radius:6px;padding:10px 15px;width:100%;margin-top:10px;font-weight:bold}
-footer{text-align:center;padding:30px;color:#888}
+body{margin:0;background:#101010;color:white;font-family:Arial}
+header{padding:22px;background:#1b1b1b;border-bottom:2px solid red}
+.logo{color:#ff3030;font-size:25px;font-weight:bold}
+.hero{text-align:center;padding:40px 15px;background:linear-gradient(130deg,#650000,#111)}
+.hero h1{font-size:30px}
+input{width:90%;max-width:450px;padding:14px;border:0;border-radius:8px}
+main{padding:20px}
+.movies{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.movie{background:#222;border-radius:9px;overflow:hidden}
+.poster{height:190px;background:#390000;display:flex;align-items:center;justify-content:center;font-size:45px}
+.info{padding:12px}
+.price{color:#ff4242;font-weight:bold}
+button{background:#e50914;color:white;border:0;padding:11px;width:100%;border-radius:6px;margin-top:10px}
+@media(min-width:700px){.movies{grid-template-columns:repeat(5,1fr)}}
 </style>
 </head>
 <body>
 <header><div class="logo">🎬 КИНО ҮЗЭХ ҮҮ</div></header>
 <section class="hero">
-<h1>Таны дуртай кино энд байна</h1>
-<p>Шинэ кинонуудыг хүссэн үедээ үзээрэй</p>
-<input class="search" id="search" placeholder="Кино хайх...">
+<h1>Дуртай киногоо эндээс үзээрэй</h1>
+<p>Өдөр бүр шинэ кино</p>
+<input id="search" placeholder="Кино хайх...">
 </section>
 <main>
-<h2>🎥 Шинэ кинонууд</h2>
-<div class="movies" id="movies">
-<div class="movie"><div class="poster">🎬</div><div class="info"><h3>Кино 1</h3><div class="price">4,000₮</div><button onclick="alert('Төлбөрийн систем удахгүй холбогдоно')">ҮЗЭХ</button></div></div>
-<div class="movie"><div class="poster">🍿</div><div class="info"><h3>Кино 2</h3><div class="price">4,000₮</div><button onclick="alert('Төлбөрийн систем удахгүй холбогдоно')">ҮЗЭХ</button></div></div>
-<div class="movie"><div class="poster">🎞️</div><div class="info"><h3>Кино 3</h3><div class="price">4,000₮</div><button onclick="alert('Төлбөрийн систем удахгүй холбогдоно')">ҮЗЭХ</button></div></div>
-</div>
+<h2>🎥 Бүх кино</h2>
+<div class="movies" id="movies"></div>
 </main>
-<footer>© 2026 Кино үзэх үү</footer>
 <script>
-document.getElementById('search').addEventListener('input',function(){
-let q=this.value.toLowerCase();
-document.querySelectorAll('.movie').forEach(m=>{
-m.style.display=m.innerText.toLowerCase().includes(q)?'':'none';
-});
+const films=Array.from({length:50},(_,i)=>({
+name:"Кино "+(i+1),
+poster:"🎬"
+}));
+const area=document.getElementById("movies");
+function show(list){
+area.innerHTML=list.map((f,i)=>`
+<div class="movie">
+<div class="poster">${f.poster}</div>
+<div class="info">
+<strong>${f.name}</strong>
+<p class="price">4,000₮</p>
+<button onclick="alert('Төлбөрийн систем холбогдоогүй байна')">ҮЗЭХ</button>
+</div></div>`).join("");
+}
+show(films);
+document.getElementById("search").addEventListener("input",e=>{
+show(films.filter(f=>f.name.toLowerCase().includes(e.target.value.toLowerCase())));
 });
 </script>
 </body>
