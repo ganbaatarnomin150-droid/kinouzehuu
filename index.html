@@ -6,11 +6,11 @@
 <title>Кино үзэх үү</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101010;color:white;font-family:Arial}
-header{padding:22px;background:#1b1b1b;border-bottom:2px solid red}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#1b1b1b;border-bottom:2px solid #e50914}
 .logo{color:#ff3030;font-size:25px;font-weight:bold}
-.hero{text-align:center;padding:40px 15px;background:linear-gradient(130deg,#650000,#111)}
-.hero h1{font-size:30px}
+.hero{text-align:center;padding:35px 15px;background:linear-gradient(130deg,#650000,#111)}
+.hero h1{font-size:28px}
 input{width:90%;max-width:450px;padding:14px;border:0;border-radius:8px}
 main{padding:20px}
 .movies{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
@@ -40,14 +40,15 @@ poster:"🎬"
 }));
 const area=document.getElementById("movies");
 function show(list){
-area.innerHTML=list.map((f,i)=>`
+area.innerHTML=list.map(f=>`
 <div class="movie">
 <div class="poster">${f.poster}</div>
 <div class="info">
 <strong>${f.name}</strong>
 <p class="price">4,000₮</p>
-<button onclick="alert('Төлбөрийн систем холбогдоогүй байна')">ҮЗЭХ</button>
-</div></div>`).join("");
+<button onclick="alert('Төлбөрийн систем хараахан холбогдоогүй байна')">ҮЗЭХ</button>
+</div>
+</div>`).join("");
 }
 show(films);
 document.getElementById("search").addEventListener("input",e=>{
